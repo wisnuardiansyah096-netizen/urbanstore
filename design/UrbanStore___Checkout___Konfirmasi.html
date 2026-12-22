@@ -1,0 +1,452 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout &amp; Konfirmasi — UrbanStore</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="fb938547dc66126d===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#141413',
+        'on-primary': '#FFFFFF',
+        'secondary': '#6E4E2E',
+        'on-secondary': '#FFFFFF',
+        'surface': '#FFFFFF',
+        'on-surface': '#141413',
+        'surface-warm': '#F7F4EF',
+        'on-surface-warm': '#141413',
+        'on-surface-muted': '#6E6A63',
+        'announcement': '#F9EBEB',
+        'on-announcement': '#5F4022',
+        'border': '#E5E0D8',
+        'neutral-90': '#E5E2DD',
+        'neutral-95': '#F3F0EB',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'success': '#2E5A44',
+        'on-success': '#FFFFFF',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '2px',
+        'md': '2px',
+        'lg': '2px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+      },
+      fontFamily: {
+        'display': ['"Playfair"', 'sans-serif'],
+        'headline': ['"Playfair"', 'sans-serif'],
+        'title': ['"Alata"', 'sans-serif'],
+        'body': ['"Alata"', 'sans-serif'],
+        'label': ['"Alata"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.15px', fontWeight: '500' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '500' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-lg': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['12px', { lineHeight: '16px', letterSpacing: '1.6px', fontWeight: '400' }],
+        'label-sm': ['10px', { lineHeight: '14px', letterSpacing: '1.4px', fontWeight: '400' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Alata&amp;family=Playfair:ital,wght@0,400;0,500;0,600;1,400&amp;family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface-warm text-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col bg-surface-warm">
+
+    <!-- Top Announcement Bar -->
+    <div class="bg-announcement text-on-announcement border-b border-border">
+      <div class="max-w-[1280px] mx-auto px-md md:px-xl py-sm flex items-center justify-between gap-md">
+        <p data-design-text-token="label-sm" class="text-label-sm font-body uppercase text-center md:text-left w-full md:w-auto">
+          Gratis Ongkir Min. Rp 500rb — Salah Ukuran? Tukar Bebas 14 Hari, No Drama.
+        </p>
+        <div class="hidden md:flex items-center gap-lg shrink-0">
+          <span data-design-text-token="label-sm" class="text-label-sm font-body uppercase">Bahasa Indonesia</span>
+          <span data-design-text-token="label-sm" class="text-label-sm font-body uppercase">IDR (Rp)</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Compact Editorial Header -->
+    <header class="sticky top-0 z-30 bg-surface border-b border-border">
+      <div class="max-w-[1280px] mx-auto px-md md:px-xl h-16 flex items-center justify-between gap-md">
+        <a href="../shopping-cart/ShoppingCart.html" class="inline-flex items-center gap-xs text-body-md font-body text-on-surface hover:text-secondary">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+          <span class="hidden sm:inline">Balik ke Your Bag</span>
+        </a>
+
+        <a href="../homepage/Homepage.html" class="font-headline text-headline-md tracking-widest uppercase text-on-surface shrink-0">
+          URBANSTORE
+        </a>
+
+        <div class="flex items-center gap-xs text-body-md text-on-surface-muted">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">lock</span>
+          <span class="hidden sm:inline">Checkout Aman</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 py-xl">
+      <div class="max-w-[1280px] mx-auto px-md md:px-xl">
+
+        <!-- Breadcrumb & Heading -->
+        <nav aria-label="Breadcrumb" class="mb-sm">
+          <ol class="flex items-center gap-xs text-body-md font-body text-on-surface-muted">
+            <li><a href="../homepage/Homepage.html" class="hover:text-on-surface">Home</a></li>
+            <li aria-hidden="true">/</li>
+            <li><a href="../shopping-cart/ShoppingCart.html" class="hover:text-on-surface">Your Bag</a></li>
+            <li aria-hidden="true">/</li>
+            <li class="text-on-surface" aria-current="page">Checkout</li>
+          </ol>
+        </nav>
+
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-md border-b border-border pb-md mb-xl">
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface">
+            Checkout
+          </h1>
+
+          <!-- 3-Step Indicator -->
+          <ol aria-label="Langkah checkout" class="flex flex-wrap items-center gap-md text-body-md">
+            <li class="inline-flex items-center gap-xs text-on-surface">
+              <span class="w-6 h-6 rounded-full bg-primary text-on-primary inline-flex items-center justify-center font-mono text-mono-sm">1</span>
+              <span>Kontak</span>
+            </li>
+            <li aria-hidden="true" class="text-on-surface-muted">—</li>
+            <li class="inline-flex items-center gap-xs text-on-surface">
+              <span class="w-6 h-6 rounded-full bg-primary text-on-primary inline-flex items-center justify-center font-mono text-mono-sm">2</span>
+              <span>Pengiriman</span>
+            </li>
+            <li aria-hidden="true" class="text-on-surface-muted">—</li>
+            <li class="inline-flex items-center gap-xs text-on-surface">
+              <span class="w-6 h-6 rounded-full bg-primary text-on-primary inline-flex items-center justify-center font-mono text-mono-sm">3</span>
+              <span>Pembayaran &amp; Konfirmasi</span>
+            </li>
+          </ol>
+        </div>
+
+        <!-- Checkout Form View -->
+        <div id="checkout-view" class="grid grid-cols-1 lg:grid-cols-12 gap-xl items-start">
+
+          <!-- Left Column: 3-Step Form -->
+          <form id="checkout-form" class="lg:col-span-7 flex flex-col gap-xl">
+
+            <!-- Step 1: Kontak -->
+            <section class="border-b border-border pb-xl">
+              <div class="flex items-center gap-sm mb-md">
+                <span class="w-6 h-6 rounded-full bg-primary text-on-primary inline-flex items-center justify-center font-mono text-mono-sm">1</span>
+                <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Kontak</h2>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-md">
+                <label class="sm:col-span-2 flex flex-col gap-xs">
+                  <span data-design-text-token="label-sm" class="text-label-sm font-body uppercase text-on-surface">Nama Lengkap</span>
+                  <input type="text" required value="Nadya Kusuma" class="w-full bg-surface text-on-surface border border-border rounded-sm px-md py-sm text-body-md font-body focus:border-primary focus:ring-0">
+                </label>
+
+                <label class="flex flex-col gap-xs">
+                  <span data-design-text-token="label-sm" class="text-label-sm font-body uppercase text-on-surface">Email</span>
+                  <input type="email" required value="nadya.kusuma@mail.id" class="w-full bg-surface text-on-surface border border-border rounded-sm px-md py-sm text-body-md font-body focus:border-primary focus:ring-0">
+                </label>
+
+                <label class="flex flex-col gap-xs">
+                  <span data-design-text-token="label-sm" class="text-label-sm font-body uppercase text-on-surface">No. HP</span>
+                  <input type="tel" required value="0812-8890-4412" class="w-full bg-surface text-on-surface border border-border rounded-sm px-md py-sm text-body-md font-body focus:border-primary focus:ring-0">
+                </label>
+              </div>
+            </section>
+
+            <!-- Step 2: Pengiriman -->
+            <section class="border-b border-border pb-xl">
+              <div class="flex items-center gap-sm mb-md">
+                <span class="w-6 h-6 rounded-full bg-primary text-on-primary inline-flex items-center justify-center font-mono text-mono-sm">2</span>
+                <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Pengiriman</h2>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-md mb-lg">
+                <label class="sm:col-span-3 flex flex-col gap-xs">
+                  <span data-design-text-token="label-sm" class="text-label-sm font-body uppercase text-on-surface">Alamat Lengkap</span>
+                  <input type="text" required value="Jl. Kemang Raya No. 42, Mampang Prapatan" class="w-full bg-surface text-on-surface border border-border rounded-sm px-md py-sm text-body-md font-body focus:border-primary focus:ring-0">
+                </label>
+
+                <label class="flex flex-col gap-xs">
+                  <span data-design-text-token="label-sm" class="text-label-sm font-body uppercase text-on-surface">Kota / Kabupaten</span>
+                  <input type="text" required value="Jakarta Selatan" class="w-full bg-surface text-on-surface border border-border rounded-sm px-md py-sm text-body-md font-body focus:border-primary focus:ring-0">
+                </label>
+
+                <label class="flex flex-col gap-xs">
+                  <span data-design-text-token="label-sm" class="text-label-sm font-body uppercase text-on-surface">Provinsi</span>
+                  <input type="text" required value="DKI Jakarta" class="w-full bg-surface text-on-surface border border-border rounded-sm px-md py-sm text-body-md font-body focus:border-primary focus:ring-0">
+                </label>
+
+                <label class="flex flex-col gap-xs">
+                  <span data-design-text-token="label-sm" class="text-label-sm font-body uppercase text-on-surface">Kode Pos</span>
+                  <input type="text" inputmode="numeric" required value="12730" class="w-full bg-surface text-on-surface border border-border rounded-sm px-md py-sm text-body-md font-mono focus:border-primary focus:ring-0">
+                </label>
+              </div>
+
+              <p data-design-text-token="label-sm" class="text-label-sm font-body uppercase text-on-surface mb-sm">Metode Pengiriman</p>
+              <div class="flex flex-col gap-sm">
+                <label class="ship-option flex items-center justify-between bg-surface border border-primary rounded-sm p-md cursor-pointer">
+                  <span class="flex items-center gap-sm">
+                    <input type="radio" name="shipping" value="0" checked class="text-primary focus:ring-0">
+                    <span class="text-body-md font-body text-on-surface">Reguler (JNE / SiCepat) — 2–4 hari kerja</span>
+                  </span>
+                  <span class="font-mono text-mono-md text-on-surface">Gratis</span>
+                </label>
+
+                <label class="ship-option flex items-center justify-between bg-surface border border-border rounded-sm p-md cursor-pointer hover:border-primary">
+                  <span class="flex items-center gap-sm">
+                    <input type="radio" name="shipping" value="25000" class="text-primary focus:ring-0">
+                    <span class="text-body-md font-body text-on-surface">Ekspres (Same-Day / Next-Day) — 1–2 hari kerja</span>
+                  </span>
+                  <span class="font-mono text-mono-md tabular-nums text-on-surface">Rp25.000</span>
+                </label>
+              </div>
+            </section>
+
+            <!-- Step 3: Pembayaran -->
+            <section>
+              <div class="flex items-center gap-sm mb-md">
+                <span class="w-6 h-6 rounded-full bg-primary text-on-primary inline-flex items-center justify-center font-mono text-mono-sm">3</span>
+                <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Pembayaran</h2>
+              </div>
+
+              <div class="flex flex-col gap-sm">
+                <label class="flex items-center justify-between bg-surface border border-primary rounded-sm p-md cursor-pointer">
+                  <span class="flex items-center gap-sm">
+                    <input type="radio" name="payment" value="Transfer Bank / Virtual Account" checked class="text-primary focus:ring-0">
+                    <span class="text-body-md font-body text-on-surface">Transfer Bank / Virtual Account (BCA, Mandiri, BNI)</span>
+                  </span>
+                </label>
+
+                <label class="flex items-center justify-between bg-surface border border-border rounded-sm p-md cursor-pointer hover:border-primary">
+                  <span class="flex items-center gap-sm">
+                    <input type="radio" name="payment" value="QRIS" class="text-primary focus:ring-0">
+                    <span class="text-body-md font-body text-on-surface">QRIS (Semua Aplikasi Pembayaran)</span>
+                  </span>
+                </label>
+
+                <label class="flex items-center justify-between bg-surface border border-border rounded-sm p-md cursor-pointer hover:border-primary">
+                  <span class="flex items-center gap-sm">
+                    <input type="radio" name="payment" value="E-Wallet" class="text-primary focus:ring-0">
+                    <span class="text-body-md font-body text-on-surface">E-Wallet (GoPay, OVO, ShopeePay)</span>
+                  </span>
+                </label>
+              </div>
+            </section>
+
+          </form>
+
+          <!-- Right Column: Sticky Order Summary -->
+          <aside class="lg:col-span-5 lg:sticky lg:top-24">
+            <div class="bg-surface border border-border rounded-sm p-lg flex flex-col gap-md">
+              <h2 data-design-text-token="label-lg" class="text-label-lg font-body uppercase text-on-surface-muted border-b border-border pb-sm">
+                Ringkasan Pesanan
+              </h2>
+
+              <div class="flex flex-col gap-md border-b border-border pb-md">
+                <div class="flex items-center justify-between gap-md">
+                  <div class="flex items-center gap-sm">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrCrrH5iYn9XcIIoLgUNCAScxBV3OKnVFjc3CsSkwU9gFjFE3ybiSFsb4i1ydP-jcsDER6z_qYYHzIDC1GhBnyRbS1iEER8K4m4zbusprbKNA_-Fjvd4HMfA2fhAH7k3Khdwd7DDzT7VK8tYO0LDO1Nlvx_u7AhP0Jr74VziJ5-ZZI0PcMopzUY9IfudBVM_xfKUAeLg0MW4qrEGSg9oz25PmGMCpWJX1ay6mO1EUICbff8sqoU2_VdJ5jE3oJds88oY" alt="Kemeja Linen Relaxed" class="w-12 h-14 object-cover border border-border rounded-sm bg-surface-warm" data-stitch-original-src="0b39aaac7a98c3db===../../images/prod_olive_linen_shirt.jpg">
+                    <div>
+                      <p class="text-body-md font-body text-on-surface">Kemeja Linen Relaxed</p>
+                      <p class="text-body-md text-on-surface-muted">Qty 1 · Olive Sage · M</p>
+                    </div>
+                  </div>
+                  <span class="font-mono text-mono-md tabular-nums text-on-surface shrink-0">Rp420.000</span>
+                </div>
+
+                <div class="flex items-center justify-between gap-md">
+                  <div class="flex items-center gap-sm">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrBDwyFpdHNJ6ASJ5FYnnvBn8jSNqneHqmQgUmkV7dLF6teA3cNWyYi5yFHk3Kd0tynmCm7nW5ZPoJ3xvY2bzQ7UhlGYJBO51HWCfB5p9YO0ofsIjhobq4NDhngy_icG3SJ3CxB7QeFuNrc8fnwLhKd3OXPuLGFH_UMFVaLw81cuTOP_wfE6VUUGzaZmlE1Ynax-JpGKxXVCIO6lOX8mcvvqcR-ahQlDcLDIrsi0dI9dOyVo_iSzuUghAGDe3w" alt="Blazer Tailored Taupe" class="w-12 h-14 object-cover border border-border rounded-sm bg-surface-warm" data-stitch-original-src="08ec16339f5c59cc===../../images/prod_taupe_blazer.jpg">
+                    <div>
+                      <p class="text-body-md font-body text-on-surface">Blazer Tailored Taupe</p>
+                      <p class="text-body-md text-on-surface-muted">Qty 1 · Warm Taupe · S</p>
+                    </div>
+                  </div>
+                  <span class="font-mono text-mono-md tabular-nums text-on-surface shrink-0">Rp680.000</span>
+                </div>
+
+                <div class="flex items-center justify-between gap-md">
+                  <div class="flex items-center gap-sm">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrBJVKPOVXNbUsX1wgGR-dtj_eMfygQ6-CbNnQkqq6oUqSgM3naMay0rjcu_mWxisTvsA5q3xPo4vWiRwHEvPuM17b-DntZBcCS9wmpnqa8-ktqCg9rFRjEVIqEwcLGJXnWD4okSi1_ukPuY1JmFYsdaMO67csIiMdtT-nydbY4fPmnQ6qEbzGFJzQmARmQc1A5JQR-UVH_0ku0O0qKkRkWoUYrDwaEurB04AjQ4nJ78OW7Uvfy90k_1iIqrwA" alt="Loafer Suede Klasik" class="w-12 h-14 object-cover border border-border rounded-sm bg-surface-warm" data-stitch-original-src="d22ca2accfa333d5===../../images/prod_suede_loafer.jpg">
+                    <div>
+                      <p class="text-body-md font-body text-on-surface">Loafer Suede Klasik</p>
+                      <p class="text-body-md text-on-surface-muted">Qty 1 · Sand · 41</p>
+                    </div>
+                  </div>
+                  <span class="font-mono text-mono-md tabular-nums text-on-surface shrink-0">Rp590.000</span>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-sm text-body-md">
+                <div class="flex items-center justify-between">
+                  <span class="text-on-surface-muted">Subtotal</span>
+                  <span class="font-mono text-mono-md tabular-nums">Rp1.690.000</span>
+                </div>
+                <div class="flex items-center justify-between">
+                  <span class="text-on-surface-muted">Ongkir</span>
+                  <span id="checkout-shipping-fee" class="font-mono text-mono-md tabular-nums">Gratis</span>
+                </div>
+              </div>
+
+              <div class="border-t border-border pt-md flex items-center justify-between">
+                <span class="text-title-md font-body text-on-surface">Total</span>
+                <span id="checkout-grand-total" class="font-mono text-title-lg tabular-nums text-on-surface">Rp1.690.000</span>
+              </div>
+
+              <button id="place-order-btn" type="button" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full h-12 inline-flex items-center justify-center bg-primary text-on-primary rounded-sm uppercase transition-colors duration-state-change hover:bg-secondary">
+                <span id="place-order-label" data-design-text-token="label-lg" class="text-label-lg font-body">Buat Pesanan — Rp1.690.000</span>
+              </button>
+            </div>
+          </aside>
+
+        </div>
+
+        <!-- Order Confirmation State Card (Shown after placing order or toggled for review) -->
+        <section id="confirmation-view" class="mt-2xl pt-2xl border-t border-border">
+          <div class="max-w-2xl mx-auto bg-surface border border-border rounded-sm p-lg md:p-xl flex flex-col gap-lg">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-md border-b border-border pb-md">
+              <div>
+                <span data-design-text-token="label-sm" class="text-label-sm font-body uppercase text-secondary block mb-xs">
+                  Konfirmasi Pesanan
+                </span>
+                <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">
+                  Order masuk! Fit barumu lagi kami siapin.
+                </h2>
+              </div>
+              <span data-design-text-token="label-sm" class="self-start sm:self-center bg-announcement text-on-announcement border border-border px-md py-xs text-label-sm font-body uppercase">
+                Menunggu Pembayaran
+              </span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-md bg-surface-warm border border-border rounded-sm p-md text-body-md">
+              <div>
+                <span class="text-on-surface-muted block">Nomor Referensi</span>
+                <span class="font-mono text-mono-md text-on-surface">#URB-2026-8492</span>
+              </div>
+              <div>
+                <span class="text-on-surface-muted block">Metode Pembayaran</span>
+                <span id="conf-payment" class="text-on-surface">Transfer Bank / Virtual Account</span>
+              </div>
+              <div class="sm:col-span-2">
+                <span class="text-on-surface-muted block">Dikirim ke</span>
+                <span class="text-on-surface">Nadya Kusuma · Jl. Kemang Raya No. 42, Jakarta Selatan 12730</span>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-sm text-body-md border-b border-border pb-md">
+              <div class="flex items-center justify-between">
+                <span>1× Kemeja Linen Relaxed (Olive Sage · M · Fit Check Approved)</span>
+                <span class="font-mono tabular-nums">Rp420.000</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span>1× Blazer Tailored Taupe (Warm Taupe · S)</span>
+                <span class="font-mono tabular-nums">Rp680.000</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span>1× Loafer Suede Klasik (Sand · 41)</span>
+                <span class="font-mono tabular-nums">Rp590.000</span>
+              </div>
+              <div class="flex items-center justify-between pt-sm border-t border-border">
+                <span class="text-title-md">Total Pembayaran</span>
+                <span id="conf-total" class="font-mono text-title-lg tabular-nums">Rp1.690.000</span>
+              </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-md">
+              <p class="text-body-md text-on-surface-muted">
+                Instruksi pembayaran udah meluncur ke <span class="text-on-surface">nadya.kusuma@mail.id</span>.
+              </p>
+              <a href="../homepage/Homepage.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full sm:w-auto inline-flex items-center justify-center bg-primary text-on-primary px-xl py-md rounded-sm uppercase transition-colors duration-state-change hover:bg-secondary shrink-0">
+                <span data-design-text-token="label-lg" class="text-label-lg font-body">Balik ke Toko</span>
+              </a>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+
+    <footer class="bg-surface border-t border-border py-xl mt-auto">
+      <div class="max-w-[1280px] mx-auto px-md md:px-xl flex flex-col sm:flex-row items-center justify-between gap-md">
+        <span class="font-headline text-title-lg tracking-widest uppercase text-on-surface">URBANSTORE</span>
+        <p data-design-text-token="body-md" class="text-body-md font-body text-on-surface-muted text-center">
+          Find your fit. Own your style. — Jakarta &amp; Pengiriman Seluruh Indonesia
+        </p>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const baseSubtotal = 1690000;
+      function formatIDR(num) {
+        return 'Rp' + num.toLocaleString('id-ID');
+      }
+
+      document.querySelectorAll('input[name="shipping"]').forEach(function (radio) {
+        radio.addEventListener('change', function () {
+          const fee = parseInt(radio.value, 10) || 0;
+          const total = baseSubtotal + fee;
+          document.getElementById('checkout-shipping-fee').textContent = fee === 0 ? 'Gratis' : formatIDR(fee);
+          document.getElementById('checkout-grand-total').textContent = formatIDR(total);
+          document.getElementById('place-order-label').textContent = 'Buat Pesanan — ' + formatIDR(total);
+          document.getElementById('conf-total').textContent = formatIDR(total);
+        });
+      });
+
+      document.querySelectorAll('input[name="payment"]').forEach(function (radio) {
+        radio.addEventListener('change', function () {
+          document.getElementById('conf-payment').textContent = radio.value;
+        });
+      });
+
+      document.getElementById('place-order-btn').addEventListener('click', function () {
+        document.getElementById('confirmation-view').scrollIntoView({ behavior: 'smooth' });
+      });
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,6 @@
+{
+  "name": "UrbanStore",
+  "description": "Editorial fashion e-commerce storefront with curated essentials, interactive Fit Check Approval size guide, shopping bag, and 3-step checkout confirmation.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

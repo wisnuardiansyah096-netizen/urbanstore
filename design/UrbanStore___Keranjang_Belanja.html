@@ -1,0 +1,452 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Keranjang Belanja — UrbanStore</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="fb938547dc66126d===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#141413',
+        'on-primary': '#FFFFFF',
+        'secondary': '#6E4E2E',
+        'on-secondary': '#FFFFFF',
+        'surface': '#FFFFFF',
+        'on-surface': '#141413',
+        'surface-warm': '#F7F4EF',
+        'on-surface-warm': '#141413',
+        'on-surface-muted': '#6E6A63',
+        'announcement': '#F9EBEB',
+        'on-announcement': '#5F4022',
+        'border': '#E5E0D8',
+        'neutral-90': '#E5E2DD',
+        'neutral-95': '#F3F0EB',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'success': '#2E5A44',
+        'on-success': '#FFFFFF',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '2px',
+        'md': '2px',
+        'lg': '2px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+      },
+      fontFamily: {
+        'display': ['"Playfair"', 'sans-serif'],
+        'headline': ['"Playfair"', 'sans-serif'],
+        'title': ['"Alata"', 'sans-serif'],
+        'body': ['"Alata"', 'sans-serif'],
+        'label': ['"Alata"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.15px', fontWeight: '500' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '500' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-lg': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['12px', { lineHeight: '16px', letterSpacing: '1.6px', fontWeight: '400' }],
+        'label-sm': ['10px', { lineHeight: '14px', letterSpacing: '1.4px', fontWeight: '400' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Alata&amp;family=Playfair:ital,wght@0,400;0,500;0,600;1,400&amp;family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col bg-surface">
+
+    <!-- Top Announcement Bar -->
+    <div class="bg-announcement text-on-announcement border-b border-border">
+      <div class="max-w-[1280px] mx-auto px-md md:px-xl py-sm flex items-center justify-between gap-md">
+        <p data-design-text-token="label-sm" class="text-label-sm font-body uppercase text-center md:text-left w-full md:w-auto">
+          Gratis Ongkir Min. Rp 500rb — Salah Ukuran? Tukar Bebas 14 Hari, No Drama.
+        </p>
+        <div class="hidden md:flex items-center gap-lg shrink-0">
+          <span data-design-text-token="label-sm" class="text-label-sm font-body uppercase">Bahasa Indonesia</span>
+          <span data-design-text-token="label-sm" class="text-label-sm font-body uppercase">IDR (Rp)</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Compact Editorial Header -->
+    <header class="sticky top-0 z-30 bg-surface border-b border-border">
+      <div class="max-w-[1280px] mx-auto px-md md:px-xl h-16 flex items-center justify-between gap-md">
+        <button type="button" aria-label="Buka menu navigasi" class="md:hidden inline-flex items-center justify-center w-9 h-9 text-on-surface">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">menu</span>
+        </button>
+
+        <nav aria-label="Navigasi utama" class="hidden md:flex items-center gap-lg">
+          <a href="../homepage/Homepage.html" class="text-body-md font-body text-on-surface-muted hover:text-on-surface transition-colors duration-state-change">Home</a>
+          <a href="../homepage/Homepage.html#edit" class="text-body-md font-body text-on-surface-muted hover:text-on-surface transition-colors duration-state-change">Shop</a>
+          <a href="../homepage/Homepage.html#kategori" class="text-body-md font-body text-on-surface-muted hover:text-on-surface transition-colors duration-state-change">Men</a>
+          <a href="../homepage/Homepage.html#kategori" class="text-body-md font-body text-on-surface-muted hover:text-on-surface transition-colors duration-state-change">Women</a>
+        </nav>
+
+        <a href="../homepage/Homepage.html" class="font-headline text-headline-md tracking-widest uppercase text-on-surface shrink-0">
+          URBANSTORE
+        </a>
+
+        <div class="flex items-center gap-md">
+          <div class="hidden lg:flex items-center relative w-56">
+            <span class="material-symbols-outlined text-[18px] text-on-surface-muted absolute left-md pointer-events-none" aria-hidden="true">search</span>
+            <input type="search" aria-label="Cari produk" placeholder="Cari fit harianmu..." class="w-full bg-surface text-on-surface border border-border rounded-full pl-2xl pr-md py-xs text-body-md font-body placeholder:text-on-surface-muted focus:border-primary focus:ring-0">
+          </div>
+          <button type="button" aria-label="Cari" class="lg:hidden inline-flex items-center justify-center w-9 h-9 text-on-surface">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">search</span>
+          </button>
+          <a href="#" aria-label="Keranjang belanja" class="relative inline-flex items-center gap-xs text-on-surface">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">shopping_bag</span>
+            <span id="cart-badge" data-design-text-token="label-sm" class="inline-flex items-center justify-center min-w-4 h-4 px-xs rounded-full bg-primary text-on-primary text-label-sm font-mono tabular-nums">3</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 py-xl">
+      <div class="max-w-[1280px] mx-auto px-md md:px-xl">
+
+        <!-- Breadcrumb & Heading -->
+        <nav aria-label="Breadcrumb" class="mb-sm">
+          <ol class="flex items-center gap-xs text-body-md font-body text-on-surface-muted">
+            <li><a href="../homepage/Homepage.html" class="hover:text-on-surface">Home</a></li>
+            <li aria-hidden="true">/</li>
+            <li class="text-on-surface" aria-current="page">Your Bag</li>
+          </ol>
+        </nav>
+
+        <div class="flex items-center justify-between border-b border-border pb-md mb-xl">
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface">
+            Your Bag
+          </h1>
+          <span id="cart-count-label" data-design-text-token="body-md" class="text-body-md font-body text-on-surface-muted">3 item</span>
+        </div>
+
+        <!-- Two-Column Cart Layout -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-xl items-start">
+
+          <!-- Left Column: Cart Line Items -->
+          <div class="lg:col-span-8 flex flex-col gap-md">
+            <!-- Item 1 -->
+            <article data-price="420000" class="cart-row bg-surface border border-border rounded-sm p-md flex flex-col sm:flex-row sm:items-center justify-between gap-md">
+              <div class="flex items-center gap-md">
+                <a href="../product-detail/ProductDetail.html" class="w-24 h-24 bg-surface-warm border border-border rounded-sm overflow-hidden shrink-0">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrCrrH5iYn9XcIIoLgUNCAScxBV3OKnVFjc3CsSkwU9gFjFE3ybiSFsb4i1ydP-jcsDER6z_qYYHzIDC1GhBnyRbS1iEER8K4m4zbusprbKNA_-Fjvd4HMfA2fhAH7k3Khdwd7DDzT7VK8tYO0LDO1Nlvx_u7AhP0Jr74VziJ5-ZZI0PcMopzUY9IfudBVM_xfKUAeLg0MW4qrEGSg9oz25PmGMCpWJX1ay6mO1EUICbff8sqoU2_VdJ5jE3oJds88oY" alt="Kemeja Linen Relaxed" class="w-full h-full object-cover" data-stitch-original-src="0b39aaac7a98c3db===../../images/prod_olive_linen_shirt.jpg">
+                </a>
+                <div class="flex flex-col gap-xs">
+                  <a href="../product-detail/ProductDetail.html" data-design-text-token="title-md" class="text-title-md font-body text-on-surface hover:text-secondary">
+                    Kemeja Linen Relaxed
+                  </a>
+                  <p data-design-text-token="body-md" class="text-body-md font-body text-on-surface-muted">
+                    Warna: Olive Sage · Ukuran: M
+                  </p>
+                  <span data-design-text-token="label-sm" class="self-start inline-flex items-center gap-xs bg-surface-warm border border-border text-success px-sm py-xs rounded-sm text-label-sm font-body">
+                    <span class="material-symbols-outlined text-[14px]" aria-hidden="true">check_circle</span>
+                    <span>Fit Check Approved</span>
+                  </span>
+                  <button type="button" class="remove-btn self-start text-body-md font-body text-on-surface-muted underline hover:text-error transition-colors duration-state-change">
+                    Hapus
+                  </button>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between sm:justify-end gap-lg">
+                <div role="group" aria-label="Jumlah Kemeja Linen Relaxed" class="inline-flex items-center border border-border rounded-sm bg-surface-warm h-10">
+                  <button type="button" class="step-dec w-9 h-full inline-flex items-center justify-center text-on-surface hover:text-secondary" aria-label="Kurangi jumlah">
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">remove</span>
+                  </button>
+                  <input type="number" min="1" max="10" value="1" aria-label="Jumlah" class="step-val w-9 text-center bg-transparent border-0 p-0 font-mono text-mono-md tabular-nums text-on-surface focus:ring-0">
+                  <button type="button" class="step-inc w-9 h-full inline-flex items-center justify-center text-on-surface hover:text-secondary" aria-label="Tambah jumlah">
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">add</span>
+                  </button>
+                </div>
+                <span class="line-total font-mono text-mono-md tabular-nums text-on-surface min-w-[96px] text-right">Rp420.000</span>
+              </div>
+            </article>
+
+            <!-- Item 2 -->
+            <article data-price="680000" class="cart-row bg-surface border border-border rounded-sm p-md flex flex-col sm:flex-row sm:items-center justify-between gap-md">
+              <div class="flex items-center gap-md">
+                <a href="../product-detail/ProductDetail.html" class="w-24 h-24 bg-surface-warm border border-border rounded-sm overflow-hidden shrink-0">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrBDwyFpdHNJ6ASJ5FYnnvBn8jSNqneHqmQgUmkV7dLF6teA3cNWyYi5yFHk3Kd0tynmCm7nW5ZPoJ3xvY2bzQ7UhlGYJBO51HWCfB5p9YO0ofsIjhobq4NDhngy_icG3SJ3CxB7QeFuNrc8fnwLhKd3OXPuLGFH_UMFVaLw81cuTOP_wfE6VUUGzaZmlE1Ynax-JpGKxXVCIO6lOX8mcvvqcR-ahQlDcLDIrsi0dI9dOyVo_iSzuUghAGDe3w" alt="Blazer Tailored Taupe" class="w-full h-full object-cover" data-stitch-original-src="08ec16339f5c59cc===../../images/prod_taupe_blazer.jpg">
+                </a>
+                <div class="flex flex-col gap-xs">
+                  <a href="../product-detail/ProductDetail.html" data-design-text-token="title-md" class="text-title-md font-body text-on-surface hover:text-secondary">
+                    Blazer Tailored Taupe
+                  </a>
+                  <p data-design-text-token="body-md" class="text-body-md font-body text-on-surface-muted">
+                    Warna: Warm Taupe · Ukuran: S
+                  </p>
+                  <button type="button" class="remove-btn self-start text-body-md font-body text-on-surface-muted underline hover:text-error transition-colors duration-state-change">
+                    Hapus
+                  </button>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between sm:justify-end gap-lg">
+                <div role="group" aria-label="Jumlah Blazer Tailored Taupe" class="inline-flex items-center border border-border rounded-sm bg-surface-warm h-10">
+                  <button type="button" class="step-dec w-9 h-full inline-flex items-center justify-center text-on-surface hover:text-secondary" aria-label="Kurangi jumlah">
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">remove</span>
+                  </button>
+                  <input type="number" min="1" max="10" value="1" aria-label="Jumlah" class="step-val w-9 text-center bg-transparent border-0 p-0 font-mono text-mono-md tabular-nums text-on-surface focus:ring-0">
+                  <button type="button" class="step-inc w-9 h-full inline-flex items-center justify-center text-on-surface hover:text-secondary" aria-label="Tambah jumlah">
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">add</span>
+                  </button>
+                </div>
+                <span class="line-total font-mono text-mono-md tabular-nums text-on-surface min-w-[96px] text-right">Rp680.000</span>
+              </div>
+            </article>
+
+            <!-- Item 3 -->
+            <article data-price="590000" class="cart-row bg-surface border border-border rounded-sm p-md flex flex-col sm:flex-row sm:items-center justify-between gap-md">
+              <div class="flex items-center gap-md">
+                <a href="../product-detail/ProductDetail.html" class="w-24 h-24 bg-surface-warm border border-border rounded-sm overflow-hidden shrink-0">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrBJVKPOVXNbUsX1wgGR-dtj_eMfygQ6-CbNnQkqq6oUqSgM3naMay0rjcu_mWxisTvsA5q3xPo4vWiRwHEvPuM17b-DntZBcCS9wmpnqa8-ktqCg9rFRjEVIqEwcLGJXnWD4okSi1_ukPuY1JmFYsdaMO67csIiMdtT-nydbY4fPmnQ6qEbzGFJzQmARmQc1A5JQR-UVH_0ku0O0qKkRkWoUYrDwaEurB04AjQ4nJ78OW7Uvfy90k_1iIqrwA" alt="Loafer Suede Klasik" class="w-full h-full object-cover" data-stitch-original-src="d22ca2accfa333d5===../../images/prod_suede_loafer.jpg">
+                </a>
+                <div class="flex flex-col gap-xs">
+                  <a href="../product-detail/ProductDetail.html" data-design-text-token="title-md" class="text-title-md font-body text-on-surface hover:text-secondary">
+                    Loafer Suede Klasik
+                  </a>
+                  <p data-design-text-token="body-md" class="text-body-md font-body text-on-surface-muted">
+                    Warna: Sand · Ukuran: 41
+                  </p>
+                  <button type="button" class="remove-btn self-start text-body-md font-body text-on-surface-muted underline hover:text-error transition-colors duration-state-change">
+                    Hapus
+                  </button>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between sm:justify-end gap-lg">
+                <div role="group" aria-label="Jumlah Loafer Suede Klasik" class="inline-flex items-center border border-border rounded-sm bg-surface-warm h-10">
+                  <button type="button" class="step-dec w-9 h-full inline-flex items-center justify-center text-on-surface hover:text-secondary" aria-label="Kurangi jumlah">
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">remove</span>
+                  </button>
+                  <input type="number" min="1" max="10" value="1" aria-label="Jumlah" class="step-val w-9 text-center bg-transparent border-0 p-0 font-mono text-mono-md tabular-nums text-on-surface focus:ring-0">
+                  <button type="button" class="step-inc w-9 h-full inline-flex items-center justify-center text-on-surface hover:text-secondary" aria-label="Tambah jumlah">
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">add</span>
+                  </button>
+                </div>
+                <span class="line-total font-mono text-mono-md tabular-nums text-on-surface min-w-[96px] text-right">Rp590.000</span>
+              </div>
+            </article>
+
+            <!-- Continue Shopping Link -->
+            <div class="pt-sm">
+              <a href="../homepage/Homepage.html" class="inline-flex items-center gap-xs text-body-md font-body text-on-surface hover:text-secondary transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_back</span>
+                <span>Balik Cari Fit</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Column: Warm Alabaster Order Summary -->
+          <aside class="lg:col-span-4 flex flex-col gap-md">
+            <div data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="bg-surface-warm border border-border rounded-sm p-lg flex flex-col gap-md">
+              <h2 data-design-text-token="label-lg" class="text-label-lg font-body uppercase text-on-surface-muted border-b border-border pb-sm">
+                Order Summary
+              </h2>
+
+              <div class="flex flex-col gap-sm text-body-md">
+                <div class="flex items-center justify-between">
+                  <span class="text-on-surface-muted">Subtotal</span>
+                  <span id="summary-subtotal" class="font-mono text-mono-md tabular-nums text-on-surface">Rp1.690.000</span>
+                </div>
+                <div class="flex items-center justify-between">
+                  <span class="text-on-surface-muted">Estimasi Ongkir</span>
+                  <span class="font-body text-body-md text-on-surface-muted">Dihitung saat checkout</span>
+                </div>
+                <div class="flex items-center justify-between">
+                  <span class="text-on-surface-muted">Diskon</span>
+                  <span id="summary-discount" class="font-mono text-mono-md tabular-nums text-on-surface">Rp0</span>
+                </div>
+              </div>
+
+              <div class="border-t border-border pt-md flex items-center justify-between">
+                <span data-design-text-token="title-md" class="text-title-md font-body text-on-surface">Total</span>
+                <span id="summary-total" class="font-mono text-title-lg tabular-nums text-on-surface">Rp1.690.000</span>
+              </div>
+
+              <!-- Optional Promo Code -->
+              <div class="flex gap-sm">
+                <input id="promo-input" type="text" aria-label="Kode promo" placeholder="Kode promo (URBAN10)" class="flex-1 bg-surface text-on-surface border border-border rounded-sm px-md py-sm text-body-md font-body placeholder:text-on-surface-muted focus:border-primary focus:ring-0">
+                <button id="apply-promo-btn" type="button" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="bg-surface text-on-surface border border-border px-md py-sm rounded-sm text-body-md font-body hover:border-primary transition-colors duration-state-change">
+                  Terapkan
+                </button>
+              </div>
+
+              <a href="../checkout/Checkout.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full h-12 inline-flex items-center justify-center bg-primary text-on-primary rounded-sm uppercase transition-colors duration-state-change hover:bg-secondary">
+                <span data-design-text-token="label-lg" class="text-label-lg font-body">Gas Checkout</span>
+              </a>
+            </div>
+
+            <div class="flex flex-col gap-xs text-body-md text-on-surface-muted px-xs">
+              <p class="flex items-center gap-sm">
+                <span class="material-symbols-outlined text-[16px] text-success" aria-hidden="true">check</span>
+                <span>Tukar ukuran bebas 14 hari, no drama</span>
+              </p>
+              <p class="flex items-center gap-sm">
+                <span class="material-symbols-outlined text-[16px] text-success" aria-hidden="true">check</span>
+                <span>Checkout aman &amp; sat-set</span>
+              </p>
+            </div>
+          </aside>
+
+        </div>
+
+        <!-- Recommendations Strip ("Mungkin Kamu Suka") -->
+        <section class="border-t border-border mt-2xl pt-2xl">
+          <span data-design-text-token="label-sm" class="text-label-sm font-body uppercase text-on-surface-muted block mb-xs">
+            Complete The Look
+          </span>
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface mb-xl">
+            Lengkapi Fit Kamu
+          </h2>
+
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-md md:gap-lg">
+            <a href="../product-detail/ProductDetail.html" class="group flex flex-col">
+              <div class="aspect-[3/4] bg-surface-warm border border-border rounded-sm overflow-hidden mb-sm">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBpOK3HAyfdNokP5RnAV6MEP09vDu-Mp35Avxqr62K9erpfTzddXJq8U3hrnEQdqx-9_Tlx75rIY6dEjlw749PBrRIPILk4kMnwkORkVNc8Qrk-Jh_xmDk2LC7YPcJLj8kqsjfqTXegcYywKIVwYpLxeMy45VaHH3BsfweOOAPaXEZr3gHDdA1sOwj4ErN6-3MJkO3Vs-dVcGmzGPjJ5VwT-LMGh_Od4ki8libau-vVnch4FoHD5RRb-eFS6A" alt="Gaun Midi Column" class="w-full h-full object-cover" data-stitch-original-src="45fcfd4098e72ea1===../../images/prod_column_dress.jpg">
+              </div>
+              <div class="flex items-start justify-between gap-sm">
+                <span class="text-title-md font-body text-on-surface group-hover:text-secondary">Gaun Midi Column</span>
+                <span class="font-mono text-mono-md tabular-nums text-on-surface shrink-0">Rp549.000</span>
+              </div>
+            </a>
+
+            <a href="../product-detail/ProductDetail.html" class="group flex flex-col">
+              <div class="aspect-[3/4] bg-surface-warm border border-border rounded-sm overflow-hidden mb-sm">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBIIZUqHEyBbLnNxzvaNNOTY1NHkGQWxxXac51dNKNEncmD4MOJodiFitDLaT-6TmrGUut0u-kt2DZ-8QCCdShMv373tMeV-w8UiUtzNDzrrMhKAjCc9BvFrjjCnLtQ1cXlJl0Z3H8C1a6H5Mm56VwVKQraDM87N_KKR2fLnOVKDA_flL__-p71DcKpeQYn1I1rzYjgoVS6XqUUEhIe5y16HsPc3sXWqtWu8hVhfOj0sao7gR-2F6OS9cX6GQ" alt="Sweter Rajut Halus" class="w-full h-full object-cover" data-stitch-original-src="c7890158c2349811===../../images/prod_knit_sweater.jpg">
+              </div>
+              <div class="flex items-start justify-between gap-sm">
+                <span class="text-title-md font-body text-on-surface group-hover:text-secondary">Sweter Rajut Halus</span>
+                <span class="font-mono text-mono-md tabular-nums text-on-surface shrink-0">Rp459.000</span>
+              </div>
+            </a>
+
+            <a href="../product-detail/ProductDetail.html" class="group flex flex-col">
+              <div class="aspect-[3/4] bg-surface-warm border border-border rounded-sm overflow-hidden mb-sm">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrB-j8cGZAI8xCarL1cB9nZxuxaWbAhA181PniWsTbSSPB0VMdWfdIpuRqUIa5KkupQnied7ItGjFdkFxKIMqyeyR60o6i_I332B0VQ7f4pytaeSPH_1i58Efp0Jm-BYqjER9Rq4PnMyApLZj_IOdy0jDQt5OFfcczBmxonk_5wC5rtAa16wOiUJggu-HqLgWCYeQ2yEfb7eqshV8PcghdKP1to5NPYS4s6s3qgPuFEuyTCaqYQkGkL7qQ" alt="Mantel Wol Belted" class="w-full h-full object-cover" data-stitch-original-src="d9068bf8a068cdd6===../../images/prod_wool_coat.jpg">
+              </div>
+              <div class="flex items-start justify-between gap-sm">
+                <span class="text-title-md font-body text-on-surface group-hover:text-secondary">Mantel Wol Belted</span>
+                <span class="font-mono text-mono-md tabular-nums text-on-surface shrink-0">Rp950.000</span>
+              </div>
+            </a>
+
+            <a href="../product-detail/ProductDetail.html" class="group flex flex-col">
+              <div class="aspect-[3/4] bg-surface-warm border border-border rounded-sm overflow-hidden mb-sm">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDcn-ACwBlYkaUrf9CVH9jVKvLy8lxMnh2LCK3ssifFhD6Jp-fJJyemooYh5X7SbLfUxUWhqnkyqXy-vvocdywY296-z9pXRiWujgrJ-Kx01q0RRqttksvzA5SrlcGtYMxOGQ7CXQmrcPPN0t-B-QibJ1gFO4xR2VN8Q-8_3Ct32-80WIbKIwPp1CA9Lr6i_hC6ooYZoO4q-5afmO3uZjSylLXfwHjqitPvIUp2DQQWFxOo9DeZbkpb79alwF-03A" alt="Tas Tote Terstruktur" class="w-full h-full object-cover" data-stitch-original-src="42c3f705543241b4===../../images/prod_structured_tote.jpg">
+              </div>
+              <div class="flex items-start justify-between gap-sm">
+                <span class="text-title-md font-body text-on-surface group-hover:text-secondary">Tas Tote Terstruktur</span>
+                <span class="font-mono text-mono-md tabular-nums text-on-surface shrink-0">Rp790.000</span>
+              </div>
+            </a>
+          </div>
+        </section>
+
+      </div>
+    </main>
+
+    <footer class="bg-surface-warm border-t border-border py-xl mt-auto">
+      <div class="max-w-[1280px] mx-auto px-md md:px-xl flex flex-col sm:flex-row items-center justify-between gap-md">
+        <span class="font-headline text-title-lg tracking-widest uppercase text-on-surface">URBANSTORE</span>
+        <p data-design-text-token="body-md" class="text-body-md font-body text-on-surface-muted text-center">
+          Find your fit. Own your style. — Jakarta &amp; Pengiriman Seluruh Indonesia
+        </p>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      let discountRate = 0;
+
+      function formatIDR(num) {
+        return 'Rp' + num.toLocaleString('id-ID');
+      }
+
+      function recalc() {
+        let subtotal = 0;
+        let totalQty = 0;
+        document.querySelectorAll('.cart-row').forEach(function (row) {
+          const price = parseInt(row.dataset.price, 10) || 0;
+          const qty = parseInt(row.querySelector('.step-val').value, 10) || 1;
+          const line = price * qty;
+          subtotal += line;
+          totalQty += qty;
+          row.querySelector('.line-total').textContent = formatIDR(line);
+        });
+        const discount = Math.round(subtotal * discountRate);
+        const total = subtotal - discount;
+        document.getElementById('summary-subtotal').textContent = formatIDR(subtotal);
+        document.getElementById('summary-discount').textContent = discount > 0 ? '-' + formatIDR(discount) : 'Rp0';
+        document.getElementById('summary-total').textContent = formatIDR(total);
+        document.getElementById('cart-count-label').textContent = totalQty + ' item';
+        document.getElementById('cart-badge').textContent = totalQty;
+      }
+
+      document.querySelectorAll('.cart-row').forEach(function (row) {
+        const input = row.querySelector('.step-val');
+        row.querySelector('.step-dec').addEventListener('click', function () {
+          const v = parseInt(input.value, 10) || 1;
+          if (v > 1) { input.value = v - 1; recalc(); }
+        });
+        row.querySelector('.step-inc').addEventListener('click', function () {
+          const v = parseInt(input.value, 10) || 1;
+          if (v < 10) { input.value = v + 1; recalc(); }
+        });
+        row.querySelector('.remove-btn').addEventListener('click', function () {
+          row.remove();
+          recalc();
+        });
+      });
+
+      document.getElementById('apply-promo-btn').addEventListener('click', function () {
+        const code = document.getElementById('promo-input').value.trim().toUpperCase();
+        discountRate = code === 'URBAN10' ? 0.1 : 0;
+        recalc();
+      });
+    })();
+  </script>
+
+
+</body></html>

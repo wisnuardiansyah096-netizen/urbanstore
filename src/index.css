@@ -1,0 +1,148 @@
+@import "tailwindcss";
+
+@theme {
+  /* Colors */
+  --color-primary: #141413;
+  --color-on-primary: #FFFFFF;
+  --color-secondary: #6E4E2E;
+  --color-on-secondary: #FFFFFF;
+  --color-surface: #FFFFFF;
+  --color-on-surface: #141413;
+  --color-surface-warm: #F7F4EF;
+  --color-on-surface-warm: #141413;
+  --color-on-surface-muted: #6E6A63;
+  --color-announcement: #F9EBEB;
+  --color-on-announcement: #5F4022;
+  --color-border: #E5E0D8;
+  --color-neutral-90: #E5E2DD;
+  --color-neutral-95: #F3F0EB;
+  --color-error: #BA1A1A;
+  --color-on-error: #FFFFFF;
+  --color-success: #2E5A44;
+  --color-on-success: #FFFFFF;
+
+  /* Fonts */
+  --font-display: "Playfair", Georgia, serif;
+  --font-headline: "Playfair", Georgia, serif;
+  --font-title: "Alata", sans-serif;
+  --font-body: "Alata", sans-serif;
+  --font-label: "Alata", sans-serif;
+  --font-mono: "Spline Sans Mono", monospace;
+
+  /* Radii */
+  --radius-none: 0px;
+  --radius-sm: 2px;
+  --radius-md: 2px;
+  --radius-lg: 2px;
+  --radius-full: 9999px;
+
+  /* Type scale */
+  --text-display-lg: 3.5rem;
+  --text-display-lg--line-height: 3.875rem;
+  --text-display-lg--letter-spacing: -0.03125rem;
+
+  --text-display-lg-mobile: 2rem;
+  --text-display-lg-mobile--line-height: 2.375rem;
+  --text-display-lg-mobile--letter-spacing: -0.015625rem;
+
+  --text-headline-lg: 2.25rem;
+  --text-headline-lg--line-height: 2.75rem;
+  --text-headline-lg--letter-spacing: -0.015625rem;
+
+  --text-headline-lg-mobile: 1.625rem;
+  --text-headline-lg-mobile--line-height: 2rem;
+  --text-headline-lg-mobile--letter-spacing: -0.009375rem;
+
+  --text-headline-md: 1.75rem;
+  --text-headline-md--line-height: 2.125rem;
+
+  --text-title-lg: 1.125rem;
+  --text-title-lg--line-height: 1.625rem;
+
+  --text-title-md: 0.9375rem;
+  --text-title-md--line-height: 1.375rem;
+
+  --text-body-lg: 0.9375rem;
+  --text-body-lg--line-height: 1.5rem;
+
+  --text-body-md: 0.8125rem;
+  --text-body-md--line-height: 1.25rem;
+
+  --text-label-lg: 0.75rem;
+  --text-label-lg--line-height: 1rem;
+  --text-label-lg--letter-spacing: 0.1rem;
+
+  --text-label-sm: 0.625rem;
+  --text-label-sm--line-height: 0.875rem;
+  --text-label-sm--letter-spacing: 0.0875rem;
+
+  --text-mono-md: 0.8125rem;
+  --text-mono-md--line-height: 1.125rem;
+
+  --text-mono-sm: 0.6875rem;
+  --text-mono-sm--line-height: 1rem;
+
+  /* Transition easing */
+  --ease-state-change: ease-out;
+  --ease-surface-enter: cubic-bezier(0.2, 0, 0, 1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: var(--font-body);
+    background-color: var(--color-surface);
+    color: var(--color-on-surface);
+  }
+
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    outline-color: var(--color-secondary);
+  }
+
+  input[type="number"]::-webkit-inner-spin-button,
+  input[type="number"]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+
+  input[type="number"] {
+    -moz-appearance: textfield;
+  }
+}
+
+.font-headline,
+.font-display {
+  font-family: var(--font-headline);
+  font-variation-settings: "opsz" 48;
+}
+
+/* Native dialog reset and transition */
+dialog#fit-check-modal {
+  margin: auto;
+  max-height: calc(100vh - 32px);
+  overflow-y: auto;
+}
+
+dialog#fit-check-modal::backdrop {
+  background: rgba(20, 20, 19, 0.45);
+  backdrop-filter: blur(2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
