@@ -500,7 +500,11 @@ export function CheckoutView({
                   <div key={item.key} className="flex items-center justify-between gap-4">
                     <div className="flex items-center gap-2.5 min-w-0">
                       <div className="w-12 h-14 overflow-hidden border border-border rounded-sm bg-surface-warm shrink-0">
-                        <SafeImage src={item.image} alt={item.name} />
+                        <SafeImage
+                          src={item.image}
+                          artVariant={item.artVariant}
+                          alt={item.name}
+                        />
                       </div>
                       <div className="min-w-0">
                         <p className="text-[13px] font-body text-on-surface truncate">{item.name}</p>

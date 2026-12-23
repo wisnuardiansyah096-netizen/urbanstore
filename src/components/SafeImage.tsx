@@ -1,9 +1,11 @@
 import { useState } from 'react';
 import { Shirt } from 'lucide-react';
+import { ArtVariant, EditorialArtCard } from './EditorialArtCard';
 
 interface SafeImageProps {
   src: string;
   alt: string;
+  artVariant?: ArtVariant;
   className?: string;
   fallbackLabel?: string;
   loading?: 'eager' | 'lazy';
@@ -12,11 +14,16 @@ interface SafeImageProps {
 export function SafeImage({
   src,
   alt,
+  artVariant,
   className = 'w-full h-full object-cover',
   fallbackLabel,
   loading = 'eager',
 }: SafeImageProps) {
   const [hasError, setHasError] = useState(false);
+
+  if ((!src || hasError) && artVariant) {
+    return <EditorialArtCard variant={artVariant} alt={alt} className={className} />;
+  }
 
   if (hasError || !src) {
     return (
@@ -38,6 +45,7 @@ export function SafeImage({
       src={src}
       alt={alt}
       loading={loading}
+      decoding="async"
       referrerPolicy="no-referrer"
       onError={() => setHasError(true)}
       className={className}

@@ -1,5 +1,5 @@
 import { ArrowRight } from 'lucide-react';
-import { CATEGORIES, IMAGES } from '../data/catalog';
+import { CATEGORIES, DUMMY_TEST_IDS, IMAGES } from '../data/catalog';
 import { CategorySlug, Product } from '../types/store';
 import { formatIDR } from '../utils/format';
 import { SafeImage } from './SafeImage';
@@ -21,6 +21,10 @@ export function HomeView({
   const editMid = products.find((p) => p.featuredSlot === 'edit-mid');
   const editTop = products.find((p) => p.featuredSlot === 'edit-top');
   const editBottom = products.find((p) => p.featuredSlot === 'edit-bottom');
+
+  const dummyProducts = DUMMY_TEST_IDS.map((id) => products.find((p) => p.id === id)).filter(
+    (p): p is Product => Boolean(p)
+  );
 
   const bestsellerProducts =
     activeCategory === 'all'
@@ -94,6 +98,7 @@ export function HomeView({
                   >
                     <SafeImage
                       src={cat.image}
+                      artVariant={cat.artVariant}
                       alt={cat.alt}
                       className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
                     />
@@ -118,6 +123,68 @@ export function HomeView({
           </div>
         </div>
       </section>
+
+      {/* Contrasting Test Dummy Pair (Apparel Cobalt vs Footwear Crimson) */}
+      {dummyProducts.length > 0 && (
+        <section id="uji-kontras" className="bg-surface border-b border-border py-10 md:py-12 scroll-mt-16">
+          <div className="max-w-[1280px] mx-auto px-4 md:px-8">
+            <div className="flex flex-wrap items-end justify-between gap-4 mb-6">
+              <div>
+                <span className="text-[10px] leading-[14px] tracking-[0.0875rem] font-body uppercase text-secondary block mb-1">
+                  Uji Kontras Detail Produk
+                </span>
+                <h2 className="font-headline font-medium text-[22px] leading-[28px] md:text-[28px] md:leading-[34px] text-on-surface">
+                  Baju Cobalt vs Sepatu Crimson
+                </h2>
+              </div>
+              <p className="text-[13px] text-on-surface-muted max-w-md">
+                Klik kedua item kontras ini bergantian untuk memverifikasi isolasi foto, ukuran, warna, dan Fit Check berdasarkan <span className="font-mono text-on-surface">id</span>.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+              {dummyProducts.map((product) => (
+                <button
+                  key={product.id}
+                  type="button"
+                  onClick={() => onOpenProduct(product.id)}
+                  className="group flex flex-col sm:flex-row items-stretch text-left border border-border rounded-sm bg-surface-warm overflow-hidden hover:border-primary transition-colors cursor-pointer"
+                >
+                  <div className="relative w-full sm:w-44 aspect-[3/4] sm:aspect-auto sm:min-h-[210px] bg-surface shrink-0 overflow-hidden">
+                    <SafeImage
+                      src={product.images[0]?.url ?? ''}
+                      artVariant={product.images[0]?.artVariant}
+                      alt={product.images[0]?.alt ?? product.name}
+                      className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                    />
+                  </div>
+                  <div className="flex-1 p-5 flex flex-col justify-between gap-3">
+                    <div>
+                      <p className="text-[10px] tracking-[0.0875rem] uppercase font-body text-secondary mb-1">
+                        {product.item_type === 'footwear' ? 'Footwear' : 'Apparel'} · {product.categoryLabel}
+                      </p>
+                      <h3 className="font-headline font-medium text-[20px] leading-[26px] text-on-surface group-hover:text-secondary transition-colors">
+                        {product.name}
+                      </h3>
+                      <p className="text-[13px] leading-[20px] text-on-surface-muted mt-1.5 line-clamp-2">
+                        {product.description}
+                      </p>
+                    </div>
+                    <div className="flex items-center justify-between gap-3 pt-2 border-t border-border">
+                      <span className="font-mono text-[13px] tabular-nums text-on-surface">
+                        {formatIDR(product.price)}
+                      </span>
+                      <span className="text-[12px] font-body text-on-surface-muted">
+                        {product.images.length} foto · {product.sizes.length} ukuran →
+                      </span>
+                    </div>
+                  </div>
+                </button>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* Asymmetric Editorial Grid ("Pilihan Minggu Ini") */}
       <section id="edit" className="bg-surface py-12 md:py-16 scroll-mt-16">
@@ -151,7 +218,8 @@ export function HomeView({
               >
                 <div className="relative flex-1 min-h-[380px] lg:min-h-[480px] w-full bg-surface-warm border border-border rounded-sm overflow-hidden mb-2">
                   <SafeImage
-                    src={editTall.image}
+                    src={editTall.images[0]?.url ?? ''}
+                    artVariant={editTall.images[0]?.artVariant}
                     alt={editTall.name}
                     className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
                   />
@@ -186,7 +254,8 @@ export function HomeView({
               >
                 <div className="relative flex-1 min-h-[380px] lg:min-h-[480px] w-full bg-surface-warm border border-border rounded-sm overflow-hidden mb-2">
                   <SafeImage
-                    src={editMid.image}
+                    src={editMid.images[0]?.url ?? ''}
+                    artVariant={editMid.images[0]?.artVariant}
                     alt={editMid.name}
                     className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
                   />
@@ -220,7 +289,8 @@ export function HomeView({
                     >
                       <div className="relative h-[215px] w-full bg-surface-warm border border-border rounded-sm overflow-hidden mb-2">
                         <SafeImage
-                          src={item.image}
+                          src={item.images[0]?.url ?? ''}
+                          artVariant={item.images[0]?.artVariant}
                           alt={item.name}
                           className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
                         />
@@ -315,7 +385,8 @@ export function HomeView({
               >
                 <div className="relative aspect-[3/4] w-full bg-surface-warm border border-border rounded-sm overflow-hidden mb-2">
                   <SafeImage
-                    src={product.image}
+                    src={product.images[0]?.url ?? ''}
+                    artVariant={product.images[0]?.artVariant}
                     alt={product.name}
                     className={`w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03] ${
                       product.soldOut ? 'opacity-75' : ''

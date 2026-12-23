@@ -6,32 +6,44 @@ import { computeFitRecommendation } from '../utils/format';
 
 interface FitCheckModalProps {
   open: boolean;
-  fitProfile: FitProfile;
+  productId: string;
+  productName: string;
+  initialProfile: FitProfile | null;
   sizeChart?: SizeChartRow[];
   onClose: () => void;
-  onApplyProfile: (profile: FitProfile) => void;
+  onApplyResult: (productId: string, profile: FitProfile) => void;
 }
 
 const FIT_OPTIONS: FitPreference[] = ['Pas / Slim', 'Santai / Regular', 'Oversized'];
 
+const DEFAULT_HEIGHT = 174;
+const DEFAULT_WEIGHT = 65;
+const DEFAULT_PREF: FitPreference = 'Santai / Regular';
+
 export function FitCheckModal({
   open,
-  fitProfile,
+  productId,
+  productName,
+  initialProfile,
   sizeChart = STANDARD_APPAREL_SIZE_CHART,
   onClose,
-  onApplyProfile,
+  onApplyResult,
 }: FitCheckModalProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [activeTab, setActiveTab] = useState<'fit-check' | 'size-chart'>('fit-check');
-  const [heightCm, setHeightCm] = useState<number>(fitProfile.heightCm);
-  const [weightKg, setWeightKg] = useState<number>(fitProfile.weightKg);
-  const [preference, setPreference] = useState<FitPreference>(fitProfile.preference);
+  const [heightCm, setHeightCm] = useState<number>(initialProfile?.heightCm ?? DEFAULT_HEIGHT);
+  const [weightKg, setWeightKg] = useState<number>(initialProfile?.weightKg ?? DEFAULT_WEIGHT);
+  const [preference, setPreference] = useState<FitPreference>(
+    initialProfile?.preference ?? DEFAULT_PREF
+  );
 
+  // Reset modal inputs whenever switching product or reopening
   useEffect(() => {
-    setHeightCm(fitProfile.heightCm);
-    setWeightKg(fitProfile.weightKg);
-    setPreference(fitProfile.preference);
-  }, [fitProfile, open]);
+    setActiveTab('fit-check');
+    setHeightCm(initialProfile?.heightCm ?? DEFAULT_HEIGHT);
+    setWeightKg(initialProfile?.weightKg ?? DEFAULT_WEIGHT);
+    setPreference(initialProfile?.preference ?? DEFAULT_PREF);
+  }, [productId, open, initialProfile]);
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -46,9 +58,9 @@ export function FitCheckModal({
   const result = computeFitRecommendation(heightCm, weightKg, preference);
 
   const handleApply = () => {
-    onApplyProfile({
-      heightCm: Math.min(210, Math.max(140, heightCm || 174)),
-      weightKg: Math.min(140, Math.max(35, weightKg || 65)),
+    onApplyResult(productId, {
+      heightCm: Math.min(210, Math.max(140, heightCm || DEFAULT_HEIGHT)),
+      weightKg: Math.min(140, Math.max(35, weightKg || DEFAULT_WEIGHT)),
       preference,
       approvedSize: result.size,
     });
@@ -73,7 +85,7 @@ export function FitCheckModal({
       <header className="flex items-start justify-between gap-4 border-b border-border pb-4 mb-4">
         <div>
           <span className="text-[10px] leading-[14px] tracking-[0.0875rem] font-body uppercase text-secondary block mb-1">
-            Fit Check Approval
+            Fit Check Approval · {productName}
           </span>
           <h2
             id="fit-check-title"
@@ -82,7 +94,7 @@ export function FitCheckModal({
             No more tebak-tebakan size.
           </h2>
           <p id="fit-check-desc" className="text-[13px] leading-[20px] font-body text-on-surface-muted mt-1">
-            Masukin tinggi, berat badan, dan gaya jatuhnya—kami cocokin sama size chart terverifikasi.
+            Rekomendasi khusus untuk {productName} berdasarkan size chart terverifikasi produk ini.
           </p>
         </div>
         <button
@@ -221,7 +233,7 @@ export function FitCheckModal({
               fill="none"
               stroke="currentColor"
               strokeWidth="1.25"
-              aria-label="Diagram cara mengukur kemeja"
+              aria-label="Diagram cara mengukur pakaian"
             >
               <path d="M55 32 L72 24 C80 32 100 32 108 24 L125 32 L152 60 L135 78 L125 66 L125 150 L55 150 L55 66 L45 78 L28 60 Z" />
               <line x1="55" y1="84" x2="125" y2="84" stroke="#6E4E2E" strokeDasharray="3 2" />
@@ -234,7 +246,7 @@ export function FitCheckModal({
               </text>
             </svg>
             <p className="text-[13px] leading-[20px] font-body text-on-surface-muted text-center mt-2">
-              Ukur mendatar kemeja favoritmu dari ketiak ke ketiak (A) dan bahu ke bawah (B).
+              Ukur mendatar pakaian favoritmu dari ketiak ke ketiak (A) dan bahu ke bawah (B).
             </p>
           </div>
 
@@ -282,7 +294,7 @@ export function FitCheckModal({
 
       <footer className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-t border-border pt-4">
         <p className="text-[13px] leading-[20px] font-body text-on-surface-muted">
-          Toleransi jahit ±1–2 cm. Mengacu pada size chart terverifikasi UrbanStore.
+          Toleransi jahit ±1–2 cm. Mengacu pada size chart khusus {productName}.
         </p>
         <button
           type="button"

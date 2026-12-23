@@ -124,7 +124,11 @@ export function CartView({
                       onClick={() => onNavigate({ page: 'product', productId: item.productId })}
                       className="w-24 h-24 bg-surface-warm border border-border rounded-sm overflow-hidden shrink-0 cursor-pointer"
                     >
-                      <SafeImage src={item.image} alt={item.name} />
+                    <SafeImage
+                      src={item.image}
+                      artVariant={item.artVariant}
+                      alt={item.name}
+                    />
                     </button>
                     <div className="flex flex-col gap-1">
                       <button
@@ -328,7 +332,8 @@ export function CartView({
               >
                 <div className="aspect-[3/4] w-full bg-surface-warm border border-border rounded-sm overflow-hidden mb-2">
                   <SafeImage
-                    src={rec.image}
+                    src={rec.images[0]?.url ?? ''}
+                    artVariant={rec.images[0]?.artVariant}
                     alt={rec.name}
                     className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
                   />

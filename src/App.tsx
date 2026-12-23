@@ -10,7 +10,6 @@ import { getProductById, INITIAL_CART_ITEMS, PRODUCTS } from './data/catalog';
 import {
   CartItem,
   CategorySlug,
-  FitProfile,
   PlacedOrder,
   Product,
   StoreRoute,
@@ -18,16 +17,8 @@ import {
 
 const STORAGE_KEYS = {
   cart: 'urbanstore_cart_v1',
-  fitProfile: 'urbanstore_fit_profile_v1',
   promo: 'urbanstore_promo_v1',
   lastOrder: 'urbanstore_last_order_v1',
-};
-
-const DEFAULT_FIT_PROFILE: FitProfile = {
-  heightCm: 174,
-  weightKg: 65,
-  preference: 'Santai / Regular',
-  approvedSize: 'M',
 };
 
 function readStorage<T>(key: string, fallback: T): T {
@@ -50,8 +41,8 @@ function parseHashRoute(): StoreRoute {
     return { page: 'confirmation', orderId };
   }
   if (hash.startsWith('product/')) {
-    const productId = hash.slice('product/'.length);
-    return { page: 'product', productId: productId || 'kemeja-linen-relaxed' };
+    const productId = decodeURIComponent(hash.slice('product/'.length));
+    return { page: 'product', productId };
   }
   return { page: 'home' };
 }
@@ -76,12 +67,18 @@ export default function App() {
   const [activeCategory, setActiveCategory] = useState<CategorySlug>('all');
   const [searchQuery, setSearchQuery] = useState('');
 
-  const [cart, setCart] = useState<CartItem[]>(() =>
-    readStorage<CartItem[]>(STORAGE_KEYS.cart, INITIAL_CART_ITEMS)
-  );
-  const [fitProfile, setFitProfile] = useState<FitProfile>(() =>
-    readStorage<FitProfile>(STORAGE_KEYS.fitProfile, DEFAULT_FIT_PROFILE)
-  );
+  const [cart, setCart] = useState<CartItem[]>(() => {
+    const rawCart = readStorage<CartItem[]>(STORAGE_KEYS.cart, INITIAL_CART_ITEMS);
+    return rawCart.map((item) => {
+      const catalogItem = getProductById(item.productId);
+      if (!catalogItem) return item;
+      return {
+        ...item,
+        image: catalogItem.images[0]?.url ?? '',
+        artVariant: catalogItem.images[0]?.artVariant,
+      };
+    });
+  });
   const [promoCode, setPromoCode] = useState<string | null>(() =>
     readStorage<string | null>(STORAGE_KEYS.promo, null)
   );
@@ -106,14 +103,6 @@ export default function App() {
       // Ignore storage quota errors
     }
   }, [cart]);
-
-  useEffect(() => {
-    try {
-      window.localStorage.setItem(STORAGE_KEYS.fitProfile, JSON.stringify(fitProfile));
-    } catch {
-      // Ignore storage quota errors
-    }
-  }, [fitProfile]);
 
   useEffect(() => {
     try {
@@ -189,7 +178,8 @@ export default function App() {
           key,
           productId: product.id,
           name: product.name,
-          image: product.image,
+          image: product.images[0]?.url ?? '',
+          artVariant: product.images[0]?.artVariant,
           price: product.price,
           color,
           size,
@@ -255,9 +245,9 @@ export default function App() {
 
       {route.page === 'product' && (
         <ProductDetailView
-          product={getProductById(route.productId)}
-          fitProfile={fitProfile}
-          onUpdateFitProfile={setFitProfile}
+          key={route.productId}
+          selectedProductId={route.productId}
+          selectedProduct={getProductById(route.productId)}
           onAddToCart={handleAddToCart}
           onNavigate={(next) => navigate(next)}
         />

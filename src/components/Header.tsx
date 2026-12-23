@@ -207,7 +207,11 @@ export function Header({
                           className="w-full flex items-center gap-3 p-3 text-left hover:bg-surface-warm transition-colors cursor-pointer"
                         >
                           <div className="w-11 h-14 bg-surface-warm border border-border rounded-sm overflow-hidden shrink-0">
-                            <SafeImage src={item.image} alt={item.name} />
+                            <SafeImage
+                              src={item.images[0]?.url ?? ''}
+                              artVariant={item.images[0]?.artVariant}
+                              alt={item.name}
+                            />
                           </div>
                           <div className="min-w-0 flex-1">
                             <p className="text-[13px] text-on-surface truncate">{item.name}</p>
@@ -292,7 +296,11 @@ export function Header({
                     className="w-full flex items-center gap-3 p-2.5 text-left hover:bg-surface-warm"
                   >
                     <div className="w-10 h-12 bg-surface-warm border border-border rounded-sm overflow-hidden shrink-0">
-                      <SafeImage src={item.image} alt={item.name} />
+                      <SafeImage
+                        src={item.images[0]?.url ?? ''}
+                        artVariant={item.images[0]?.artVariant}
+                        alt={item.name}
+                      />
                     </div>
                     <div className="min-w-0 flex-1">
                       <p className="text-[13px] text-on-surface truncate">{item.name}</p>

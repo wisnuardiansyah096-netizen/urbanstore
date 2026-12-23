@@ -1,3 +1,5 @@
+import type { ArtVariant } from '../components/EditorialArtCard';
+
 export type StoreRoute =
   | { page: 'home' }
   | { page: 'product'; productId: string }
@@ -14,17 +16,24 @@ export type CategorySlug =
   | 'sepatu'
   | 'aksesori';
 
+export type ItemType = 'apparel' | 'footwear';
+
 export type FitPreference = 'Pas / Slim' | 'Santai / Regular' | 'Oversized';
 
 export interface ProductColorOption {
   name: string;
   hex: string;
-  borderClass?: string;
 }
 
 export interface ProductSizeOption {
   label: string;
   inStock: boolean;
+}
+
+export interface ProductImage {
+  url: string;
+  alt: string;
+  artVariant?: ArtVariant;
 }
 
 export interface SizeChartRow {
@@ -37,6 +46,7 @@ export interface SizeChartRow {
 
 export interface Product {
   id: string;
+  item_type: ItemType;
   name: string;
   subtitle: string;
   categoryLabel: string;
@@ -44,11 +54,10 @@ export interface Product {
   breadcrumbSection: string;
   categories: Exclude<CategorySlug, 'all'>[];
   price: number;
-  badge?: 'Baru' | 'Habis';
+  badge?: 'Baru' | 'Habis' | 'Dummy Uji';
   soldOut?: boolean;
   description: string;
-  image: string;
-  gallery: { url: string; alt: string }[];
+  images: ProductImage[];
   colors: ProductColorOption[];
   sizes: ProductSizeOption[];
   defaultSize: string;
@@ -56,7 +65,6 @@ export interface Product {
   careInstructions: string;
   shippingNote: string;
   supportsFitCheck: boolean;
-  fitKind: 'apparel' | 'footwear' | 'onesize';
   sizeChart?: SizeChartRow[];
   featuredSlot?: 'edit-tall' | 'edit-mid' | 'edit-top' | 'edit-bottom';
   inBestsellers?: boolean;
@@ -67,6 +75,7 @@ export interface CategoryItem {
   name: string;
   countLabel: string;
   image: string;
+  artVariant?: ArtVariant;
   alt: string;
 }
 
@@ -82,6 +91,7 @@ export interface CartItem {
   productId: string;
   name: string;
   image: string;
+  artVariant?: ArtVariant;
   price: number;
   color: string;
   size: string;
